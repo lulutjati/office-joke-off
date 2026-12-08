@@ -13,8 +13,11 @@
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
-const JOKE =
-  'The only meeting at our office that ever starts on time is the fire drill, because it is the one where leaving early is the agenda.';
+// Setup and payoff kept apart so the sentence's single turn stays easy to
+// weigh: the punctual meeting first, then why everyone shows up for it.
+const SETUP = 'The only meeting at our office that ever starts on time is the fire drill';
+const PAYOFF = 'because it is the one where leaving early is the agenda.';
+const JOKE = `${SETUP}, ${PAYOFF}`;
 
 const outputDir = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 mkdirSync(outputDir, { recursive: true });
